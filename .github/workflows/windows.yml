@@ -1,0 +1,22 @@
+name: Windows x64
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: '--remap-path-prefix=C:\Users=/users'
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --release --all-targets -- -D warnings
+      - run: cargo test --locked --release
+      - run: cargo build --locked --release
+      - run: Compress-Archive -Path target/release/PowerClean.exe,START.txt -DestinationPath PowerClean-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PowerClean-package
+          path: PowerClean-Windows-x64.zip
+          if-no-files-found: error

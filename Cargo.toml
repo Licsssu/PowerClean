@@ -1,0 +1,11 @@
+[package]
+name="PowerClean"
+version="0.1.0"
+edition="2021"
+[dependencies]
+eframe={version="0.31",default-features=false,features=["glow","default_fonts"]}
+winreg="0.55"
+chrono="0.4"
+windows-sys={version="0.59",features=["Win32_Foundation","Win32_Storage_FileSystem","Win32_UI_Shell","Win32_System_Com","Win32_UI_WindowsAndMessaging","Win32_System_SystemInformation"]}
+[dev-dependencies]
+tempfile="3"
